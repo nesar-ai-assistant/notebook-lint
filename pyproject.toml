@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "notebook-lint"
+version = "0.1.0"
+description = "A quality checker for scientific Jupyter notebooks: execution order, nbdev export drift, debug leftovers, and narrative coverage."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "nesar-ai-assistant" }]
+requires-python = ">=3.9"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.5", "mypy>=1.8"]
+
+[project.urls]
+Repository = "https://github.com/nesar-ai-assistant/notebook-lint"
+
+[project.scripts]
+notebook-lint = "notebook_lint.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/notebook_lint"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
