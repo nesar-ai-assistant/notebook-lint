@@ -9,6 +9,7 @@ from notebook_lint.checks import (
     check_large_outputs,
     check_markdown_ratio,
     check_nbdev_export_sync,
+    check_nbdev_marker_format,
     check_stale_outputs,
     run_all_checks,
 )
@@ -23,8 +24,9 @@ __all__ = [
     "check_large_outputs",
     "check_markdown_ratio",
     "check_nbdev_export_sync",
+    "check_nbdev_marker_format",
     "check_stale_outputs",
     "run_all_checks",
 ]
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

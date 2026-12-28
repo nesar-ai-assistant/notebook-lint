@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "notebook-lint"
-version = "0.1.0"
+version = "0.2.0"
 description = "A quality checker for scientific Jupyter notebooks: execution order, nbdev export drift, debug leftovers, and narrative coverage."
 readme = "README.md"
 license = { file = "LICENSE" }

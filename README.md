@@ -27,6 +27,7 @@ Please run nbdev-export.` — exactly the class of problem
 | `large_outputs` | Cell outputs over a configurable size threshold (default 200 KB) that should probably be saved as separate artifact files |
 | `markdown_ratio` | Notebooks with too little narrative/markdown content to be a readable walkthrough |
 | `nbdev_export_sync` | `#\| export`-tagged cells whose defined names are missing from the generated library — the exact failure mode nbdev's CI catches, but earlier and locally |
+| `nbdev_marker_format` | Generated modules whose export markers were written by a *different nbdev version* than a current export would use (positional `...ipynb 3` vs cell-id `...ipynb #1774e91a`). nbdev's "not in sync" CI error fires even when the exported code is fully current — this check names the version-skew case explicitly so you regenerate once (and pin nbdev in CI) instead of chasing a phantom stale library. Grown out of a real 3-month CI failure on `nesar/watercolor`. |
 
 Every check is a pure function: `Notebook -> list[Finding]`. No Jupyter
 kernel, no `nbformat` dependency, no network access — just the notebook's own
